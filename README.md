@@ -1,6 +1,6 @@
 # Mahone Bay
 
-Ryan Fischback’s portfolio. The home page is in `public/index.html`, the styles are in `public/style.css` and the fishing game and gallery live in `public/site.js`. No runtime dependencies or credentials are needed.
+Ryan Fischback’s portfolio. The home page is in `public/index.html`, the styles are in `public/style.css` and the fishing game and VGen challenge controls live in `public/site.js`. No runtime dependencies or credentials are needed.
 
 ## Local development
 
@@ -14,7 +14,7 @@ Netlify runs `npm run build` and serves `build/`. Keep `public/localizecare.html
 
 - Cast from the button or water. Reel in when prompted. Five species unlock night fishing. Best catches and time of day are saved in local storage under `mahone-bay-v1`. Sound starts off.
 - The artwork uses a 1672 × 941 coordinate system. Keep the pier and the character's hand aligned with the SVG rod when swapping the day and night images.
-- Try the six Fin gallery images, arrow keys, touch swipes, contact controls and résumé links on a phone and desktop. Check the game again with reduced motion enabled.
+- Try switching the three VGen challenges with buttons, arrow keys and touch swipes. Check the gallery links, contact controls and résumé links on a phone and desktop. Check the game again with reduced motion enabled.
 - The Android control offers both Google Play and the web app. Check the Play listing before switching to a direct link.
 
-The Fin product images are from usefinapp.com and the Canadian App Store. The two pixel scenes were made for this portfolio using image generation. Font licenses are included in `public/fonts/`.
+The Fin product images are from usefinapp.com. Factly screenshots come from its [App Store listing](https://apps.apple.com/us/app/factly/id6758357204). VGen screenshots link to the original [Egg](https://vgen.co/challenge/apr-2025), [Elegance](https://vgen.co/challenge/jul-2025) and [Feast](https://vgen.co/challenge/sep-2025) galleries with artist credits. The two pixel scenes were made for this portfolio using image generation. Font licenses are included in `public/fonts/`.

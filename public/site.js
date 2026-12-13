@@ -48,29 +48,36 @@ all("dialog").forEach(d =>
     }
   })
 );
-const gallery = all(".shot img"),
-  light = $("#light");
-let slide = 0,
-  startX;
-function show(n) {
-  slide = (n + gallery.length) % gallery.length;
-  const src = gallery[slide];
-  $("#light img").src = src.src;
-  $("#light img").alt = src.alt;
-  $("#light span").textContent = slide + 1 + " / " + gallery.length;
-  if (!light.open) light.showModal();
+// The current challenge stays linked to its original gallery on VGen.
+const challenges = $(".challenges");
+const rounds = all(".entries a");
+let round = 0;
+function changeChallenge(step) {
+  rounds[round].hidden = true;
+  round = (round + step + rounds.length) % rounds.length;
+  const next = rounds[round];
+  next.hidden = false;
+  $(".challenges b").textContent = next.dataset.theme;
+  $(".challenges small").textContent = next.dataset.date;
 }
-gallery.forEach((img, n) => (img.parentNode.onclick = () => show(n)));
-$("#light div button").onclick = () => show(slide - 1);
-$("#light div button:last-child").onclick = () => show(slide + 1);
-light.onkeydown = e => {
-  if (e.key === "ArrowLeft") show(slide - 1);
-  if (e.key === "ArrowRight") show(slide + 1);
+$(".challenges button").onclick = () => changeChallenge(-1);
+$(".challenges button:last-child").onclick = () => changeChallenge(1);
+challenges.onkeydown = e => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault();
+  const onImage = e.target === rounds[round];
+  changeChallenge(e.key === "ArrowLeft" ? -1 : 1);
+  if (onImage) rounds[round].focus({preventScroll: true});
 };
-light.ontouchstart = e => (startX = e.touches[0].clientX);
-light.ontouchend = e => {
-  let dx = e.changedTouches[0].clientX - startX;
-  if (Math.abs(dx) > 40) show(slide - Math.sign(dx));
+let swipe;
+challenges.ontouchstart = e => (swipe = e.touches[0]);
+challenges.ontouchend = e => {
+  if (!swipe || e.touches.length) return;
+  const dx = e.changedTouches[0].clientX - swipe.clientX;
+  const dy = e.changedTouches[0].clientY - swipe.clientY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5))
+    changeChallenge(-Math.sign(dx));
+  swipe = null;
 };
 $(".android").onclick = () => $("#android").showModal();
 

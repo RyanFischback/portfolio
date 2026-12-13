@@ -12,7 +12,7 @@ test("published HTML has the portfolio and all its local assets", () => {
   assert.match(html, /I built Fin solo for the web, iPhone and Android/);
   assert.match(
     html,
-    /id="fin"[\s\S]*#VGenChallenge[\s\S]*Factly[\s\S]*Coverly/
+    /id="fin"[\s\S]*id="vgen"[\s\S]*#VGenChallenge[\s\S]*id="factly"[\s\S]*Factly[\s\S]*id="education"/
   );
   assert.match(
     html,
@@ -77,4 +77,37 @@ test("all three résumé links export the same Google Doc as a PDF", () => {
   assert.equal(links.length, 3);
   assert.equal(new Set(links).size, 1);
   assert.match(links[0], /\/export\?format=pdf$/);
+});
+
+test("project previews link to VGen challenges and Factly", () => {
+  assert.doesNotMatch(html, /Inside Fin|Fin screenshots|images\/fin\d+\.webp/);
+  const vgen = html.slice(
+    html.indexOf('id="vgen"'),
+    html.indexOf('id="factly"')
+  );
+  assert.match(vgen, /href="https:\/\/vgen\.co\/challenge"/);
+  for (const month of ["apr", "jul", "sep"]) {
+    assert(
+      vgen.includes('href="https://vgen.co/challenge/' + month + '-2025"')
+    );
+  }
+  const factly = html.slice(
+    html.indexOf('id="factly"'),
+    html.indexOf('id="education"')
+  );
+  assert(
+    factly.includes('href="https://apps.apple.com/us/app/factly/id6758357204"')
+  );
+  assert.match(factly, /images\/factly\d+\.webp/);
+});
+
+test("only the three selected projects appear in the portfolio", () => {
+  assert.deepEqual(
+    [...html.matchAll(/<section id="([^"]+)" class="feature"/g)].map(
+      match => match[1]
+    ),
+    ["fin", "vgen", "factly"]
+  );
+  assert.doesNotMatch(html, /coverly/i);
+  assert.match(html, /I built and launched VGen’s monthly art challenge/);
 });
