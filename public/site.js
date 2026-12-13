@@ -48,6 +48,40 @@ all("dialog").forEach(d =>
     }
   })
 );
+// Keep ordinary PDF links for phones, modified clicks and browsers without JS.
+const resume = $("#resume");
+const reader = $("#resume iframe");
+reader.addEventListener("load", () => {
+  reader.contentDocument?.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      resume.close();
+    }
+  });
+});
+all("[data-resume]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      matchMedia(
+        "(max-width: 760px), (pointer: coarse) and (max-height: 550px)"
+      ).matches ||
+      !resume.showModal
+    )
+      return;
+    event.preventDefault();
+    resume.showModal();
+    if (!reader.hasAttribute("src") && !reader.hasAttribute("srcdoc")) {
+      reader.src = reader.dataset.src;
+    } else {
+      requestAnimationFrame(() => reader.contentWindow.scrollTo(0, 0));
+    }
+  });
+});
+
 // The current challenge stays linked to its original gallery on VGen.
 const challenges = $(".challenges");
 const rounds = all(".entries a");

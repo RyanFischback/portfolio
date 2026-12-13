@@ -107,13 +107,11 @@ nav,
   gap: 12px 22px;
 }
 .links a,
-footer > a,
 #contact > a {
   border-bottom: 1px solid;
   transition: opacity 0.2s;
 }
 .links a:hover,
-footer > a:hover,
 #contact > a:hover {
   opacity: 0.66;
 }
@@ -135,17 +133,6 @@ h2 {
   letter-spacing: -0.025em;
   margin: 0;
   max-width: 38em;
-}
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-footer > a:first-child {
-  font-size: clamp(20px, 3.1vw, 52px);
-  letter-spacing: -0.04em;
 }
 dialog {
   color: var(--fg);
@@ -473,14 +460,12 @@ nav .actions > *:hover {
 #entries .unknown {
   opacity: 0.45;
 }
-main > section,
-footer {
+main > section {
   padding: 7vw 8vw;
 }
 #fin,
 #factly,
-.about,
-footer {
+.about {
   background: #0d283e;
   color: var(--bg);
 }
@@ -534,9 +519,7 @@ main p {
   font: 28px Display;
   color: #ffcc67;
 }
-footer {
-  background: #091e31;
-}
+
 @media (min-aspect-ratio: 21/10) {
   header {
     height: 51vw;
@@ -635,8 +618,7 @@ footer {
     height: 22%;
     width: 60%;
   }
-  main > section,
-  footer {
+  main > section {
     padding: 60px 6vw;
   }
   .feature {
@@ -1271,6 +1253,7 @@ header {
 }
 #fin,
 #education {
+  position: relative;
   border-top: 1px solid #fff7dc44;
 }
 @media (max-width: 760px) {
@@ -1403,4 +1386,255 @@ header {
     transform: translate(-50%, -95%);
     opacity: 0;
   }
+}
+
+/* Two small breaks in the waterline between sections. */
+.tide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -84%);
+  width: clamp(88px, 8vw, 140px);
+  background: #0d283e;
+  pointer-events: none;
+}
+#factly {
+  padding-block: clamp(52px, 5vw, 100px);
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6vw;
+}
+#factly h2 {
+  font-size: clamp(68px, 6.4vw, 114px);
+  margin: 1.3vw 0;
+  gap: 0.16em;
+}
+#factly h3 {
+  font-size: clamp(32px, 3.2vw, 58px);
+}
+#factly .stack {
+  width: 86%;
+  justify-self: center;
+}
+#factly .links {
+  margin-top: 1.3em;
+}
+@media (max-width: 760px) {
+  #factly {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 38px 6vw 58px;
+  }
+  #factly h2 {
+    margin: 12px 0 18px;
+  }
+  #factly .links {
+    margin-top: 16px;
+  }
+  #factly .stack {
+    width: min(68%, 305px);
+  }
+  #education {
+    padding-top: 54px;
+  }
+}
+
+/* Back to Mahone Bay. Keep the sunset and Wiz in view on small screens. */
+#reach {
+  position: relative;
+  isolation: isolate;
+  background: #0c1548;
+  color: var(--bg);
+  aspect-ratio: 1672/941;
+  text-align: center;
+  overflow: hidden;
+}
+.sunset {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+  z-index: -2;
+}
+.farewell {
+  padding: 5vw 2vw 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.farewell h2 {
+  font-size: 8vw;
+  letter-spacing: -0.024em;
+  -webkit-text-stroke: 0.04em #191c40;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0.045em 0 #191c40);
+}
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font: 600 clamp(19px, 2vw, 42px)/1.3 Body;
+  letter-spacing: -0.03em;
+  margin-top: 1.25vw;
+}
+.mail span {
+  transition: transform 0.18s;
+}
+.mail:hover span {
+  transform: translate(3px, -3px);
+}
+.farewell .links {
+  margin-top: 1.3vw;
+  justify-content: center;
+  gap: clamp(18px, 2vw, 44px);
+  font: clamp(22px, 2vw, 44px)/1.1 Display;
+}
+.farewell .links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  border: none;
+}
+.farewell a:hover,
+.return:hover {
+  color: #ffda7d;
+  opacity: 1;
+}
+.return {
+  position: absolute;
+  bottom: 2.6vw;
+  left: 4vw;
+  font: clamp(22px, 1.9vw, 36px) Display;
+  text-shadow:
+    0 2px 0 #141431,
+    0 0 6px #141431;
+  padding-block: 8px;
+}
+@media (max-width: 980px) {
+  #reach {
+    aspect-ratio: auto;
+    height: calc(52vw + 108px);
+  }
+  #reach:before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 56.5vw;
+    z-index: -1;
+    background: linear-gradient(#0c1548, transparent 24%);
+  }
+  .farewell {
+    padding-top: 60px;
+  }
+}
+@media (max-width: 650px) {
+  #reach {
+    height: calc(147px + 100vw);
+  }
+  .sunset {
+    width: 185%;
+    max-width: none;
+    left: -68%;
+  }
+  #reach:before {
+    height: 105vw;
+    background: linear-gradient(
+      #0c1548,
+      transparent 24%,
+      transparent 78%,
+      #060f36cf
+    );
+  }
+  #reach:after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    left: 8%;
+    width: 2px;
+    height: 2px;
+    color: #fff7dc;
+    background: currentColor;
+    box-shadow:
+      24vw -3vw #98b7ee,
+      76vw -4vw,
+      52vw -2vw #98b7ee,
+      84vw 2vw #98b7ee,
+      0 31vw #98b7ee,
+      80vw 28vw,
+      16vw 44vw,
+      63vw 45vw #98b7ee;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .farewell {
+    padding-top: 52px;
+  }
+  .farewell h2 {
+    font-size: clamp(38px, 12.35vw, 72px);
+  }
+  .mail {
+    margin: 20px 0 6px;
+    font-size: clamp(17px, 4.9vw, 24px);
+  }
+  .return {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 3vw;
+    white-space: nowrap;
+  }
+}
+
+/* On-demand desktop résumé reader */
+#resume {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: #081f32;
+  color: var(--bg);
+}
+#resume[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.resume-bar {
+  display: flex;
+  align-items: center;
+  background: #102d46;
+  border-bottom: 1px solid #ffffff33;
+  gap: 26px;
+  padding: 12px 4vw 16px;
+}
+.resume-bar h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  margin-right: auto;
+}
+.resume-bar h2 span {
+  color: #b3d6e5;
+}
+.resume-bar .pixel {
+  font-size: 23px;
+  background: #ffcc67;
+  color: var(--fg);
+  box-shadow: inset -4px -4px #c58835;
+}
+.resume-bar form {
+  position: static;
+}
+.resume-bar button {
+  font-size: 34px;
+  background: transparent;
+  border-radius: 4px;
+}
+.resume-bar button:hover {
+  background: #ffffff1c;
+}
+.resume-bar a:focus-visible {
+  outline-color: var(--bg);
+}
+#resume iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  min-height: 0;
 }

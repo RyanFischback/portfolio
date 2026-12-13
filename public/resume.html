@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <base target="_blank" />
+    <title>Ryan Fischback · Senior Software Engineer</title>
+    <style>
+      @font-face {
+        font-family: Body;
+        src: url(fonts/dm-sans.woff2) format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: Mono;
+        src: url(fonts/ibm-plex-mono.woff2) format("woff2");
+        font-weight: 500;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #081f32;
+        color: #132b42;
+        font:
+          450 16px/1.42 Body,
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: auto;
+        padding: 24px;
+      }
+      article {
+        background: white;
+        padding: 7% 8%;
+        margin-bottom: 20px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+      }
+      h1 {
+        font-size: 2.45em;
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+      }
+      header p {
+        margin: 0.28em 0 0.85em;
+        font-weight: 600;
+      }
+      a {
+        color: #065c75;
+        text-underline-offset: 3px;
+      }
+      address {
+        display: flex;
+        flex-wrap: wrap;
+        font-style: normal;
+        gap: 0.3em 1.25em;
+        font-size: 0.91em;
+      }
+      h2 {
+        color: #08637a;
+        font:
+          500 0.84em/1.25 Mono,
+          monospace;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        border-top: 1.5px solid #a7bfca;
+        margin: 1.9em 0 0.85em;
+        padding-top: 1em;
+      }
+      h3 {
+        font-size: 1.09em;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        margin: 1.1em 0 0.35em;
+      }
+      h2 + h3 {
+        margin-top: 0;
+      }
+      h3 span {
+        display: block;
+        margin-top: 0.25em;
+        color: #475e70;
+        font-size: 0.82em;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      ul {
+        padding-left: 1.15em;
+      }
+      li + li {
+        margin-top: 0.32em;
+      }
+      li::marker {
+        color: #0c7184;
+      }
+      p + p {
+        margin-top: 0.4em;
+      }
+      .continued {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        margin-bottom: 1.2em;
+      }
+      .continued span {
+        font-weight: 500;
+        color: #475e70;
+      }
+      @media screen and (max-width: 720px) {
+        main {
+          padding: 0;
+        }
+        article {
+          padding: 6%;
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      @media print {
+        body {
+          font-size: 11.1pt;
+          line-height: 1.42;
+          background: white;
+        }
+        main {
+          padding: 0;
+          max-width: none;
+        }
+        article {
+          padding: 15mm 17mm;
+          margin: 0;
+        }
+        article + article {
+          break-before: page;
+        }
+        h2 {
+          margin-top: 1.7em;
+        }
+        h3 {
+          margin-top: 0.88em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <header>
+          <h1>Ryan Fischback</h1>
+          <p>Senior Software Engineer · Toronto, Ontario</p>
+          <address>
+            <a href="mailto:rfischbackdev@gmail.com">rfischbackdev@gmail.com</a>
+            <a href="https://ryanfischback.com/">ryanfischback.com</a>
+            <a href="https://www.linkedin.com/in/ryanfischback/">LinkedIn</a>
+            <a href="https://github.com/ryanfischback">GitHub</a>
+          </address>
+        </header>
+        <h2>Professional summary</h2>
+        <p>
+          Senior software engineer with 7+ years of experience building products
+          and data systems. I work primarily with TypeScript, React, GraphQL and
+          Postgres. At Rover, I build real-time sports data pipelines and own
+          the frontend design system. I also mentor engineers on design and
+          delivery decisions.
+        </p>
+        <h2>Experience</h2>
+        <h3>
+          Rover <span>Senior Software Engineer · Nov 2025 – Present</span>
+        </h3>
+        <ul>
+          <li>
+            Moved NBA and MLS live-game polling behind a gateway that limits
+            requests to one per resource per minute. The system previously made
+            about 185,000 upstream calls a day. Every response is archived in
+            ClickHouse for replay.
+          </li>
+          <li>
+            Built data pipelines that sync stats, schedules and media across the
+            NFL, NBA, NHL and MLS to Postgres for use in mobile apps and push
+            notifications.
+          </li>
+          <li>
+            Built and maintain the frontend design system in Storybook, with 80+
+            components, including a virtualized table shared across messages,
+            plans and subscriptions. Connected the components to Figma and
+            tested them in Chromatic.
+          </li>
+        </ul>
+        <h3>VGen <span>Software Engineer · Oct 2024 – Nov 2025</span></h3>
+        <ul>
+          <li>
+            Built and launched
+            <a href="https://vgen.co/challenge">VGen Challenges</a> and shipped
+            licensing and commission updates for an artist commission
+            marketplace.
+          </li>
+          <li>
+            Reworked cloud infrastructure and deployment pipelines to eliminate
+            outages during releases and enable zero-downtime deployments.
+          </li>
+          <li>
+            Built moderation and support tools that helped teams handle over 10×
+            the volume of reports, tickets and day-to-day operations.
+          </li>
+        </ul>
+        <h3>
+          Modest Tree <span>Full-Stack Developer · May 2023 – Oct 2024</span>
+        </h3>
+        <ul>
+          <li>
+            Led a team integrating an LLM-powered chatbot into client data
+            operations using Python, TypeScript and Docker.
+          </li>
+          <li>
+            Containerized apps with Docker and simplified CI/CD to shorten
+            developer onboarding.
+          </li>
+          <li>
+            Built interactive analytics dashboards so product and admin teams
+            could make faster, data-driven decisions.
+          </li>
+        </ul>
+      </article>
+      <article>
+        <div class="continued">
+          Ryan Fischback <span>Senior Software Engineer</span>
+        </div>
+        <h2>Experience continued</h2>
+        <h3>
+          Clearwater Seafoods LP
+          <span>Software Developer &amp; Data Steward · 2019 – 2022</span>
+        </h3>
+        <ul>
+          <li>
+            Automated data workflows with SQL and C#, saving ten hours of manual
+            work per week and improving data reliability.
+          </li>
+          <li>
+            Developed SSRS reports that helped leadership track performance and
+            make strategic decisions.
+          </li>
+          <li>
+            Built an object detection system to identify and reduce product
+            waste on fishing vessels.
+          </li>
+        </ul>
+        <h2>Education</h2>
+        <h3>
+          Dalhousie University
+          <span>Bachelor of Applied Computer Science · 2021 – 2023</span>
+        </h3>
+        <p>Three-time Sexton Scholar · Graduated early as a transfer student</p>
+        <h3>
+          Nova Scotia Community College
+          <span>Diploma in IT Programming · 2018 – 2020</span>
+        </h3>
+        <h2>Technical skills</h2>
+        <p>
+          <strong>Languages</strong> &nbsp; TypeScript, JavaScript, Python, C#,
+          SQL
+        </p>
+        <p>
+          <strong>Frameworks</strong> &nbsp; React, Next.js, Redux, Tailwind
+          CSS, Storybook
+        </p>
+        <p>
+          <strong>Backend &amp; APIs</strong> &nbsp; Node.js, GraphQL, REST,
+          .NET / ASP.NET, WebSockets
+        </p>
+        <p>
+          <strong>Cloud &amp; DevOps</strong> &nbsp; AWS, GCP, Docker,
+          Kubernetes, GitHub Actions
+        </p>
+        <p>
+          <strong>Data</strong> &nbsp; PostgreSQL, ClickHouse, MongoDB, Redis,
+          SQL Server
+        </p>
+        <p>
+          <strong>Testing</strong> &nbsp; Jest, Vitest, Playwright, Cypress,
+          Chromatic
+        </p>
+        <h2>Projects</h2>
+        <h3><a href="https://usefinapp.com/">Fin</a> · Personal finance</h3>
+        <p>
+          Built and shipped a personal finance app solo for the web, iPhone and
+          Android. People who bank at multiple institutions can import
+          statements, categorize transactions and plan budgets without sharing
+          their bank logins.
+        </p>
+        <h3>
+          <a href="https://apps.apple.com/us/app/factly/id6758357204">Factly</a>
+          · iOS
+        </h3>
+        <p>
+          Designed, built and shipped an offline trivia app with swipe-based
+          gameplay, daily streaks, achievements and persistent local progress.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

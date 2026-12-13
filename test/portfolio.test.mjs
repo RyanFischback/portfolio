@@ -68,15 +68,30 @@ test("intro and compact employment history appear before Fin", () => {
   assert.match(html, /<nav[\s\S]*Résumé[\s\S]*<\/nav>/);
 });
 
-test("all three résumé links export the same Google Doc as a PDF", () => {
-  const links = [
-    ...html.matchAll(
-      /href="(https:\/\/docs\.google\.com\/document\/d\/[^"]+)"/g
-    )
-  ].map(match => match[1]);
-  assert.equal(links.length, 3);
-  assert.equal(new Set(links).size, 1);
-  assert.match(links[0], /\/export\?format=pdf$/);
+test("résumé links and the reader use the same public PDF", () => {
+  const links = [...html.matchAll(/<a\s+[^>]*data-resume[^>]*>/g)];
+  assert.equal(links.length, 4);
+  for (const [link] of links) assert.match(link, /href="Ryan-Fischback\.pdf"/);
+  assert.match(html, /download="Ryan-Fischback\.pdf"/);
+  assert.match(html, /data-src="resume\.html"/);
+  assert.match(readFileSync("build/resume.html", "utf8"), /Ryan Fischback/);
+  assert.equal(
+    readFileSync("build/Ryan-Fischback.pdf").subarray(0, 5).toString(),
+    "%PDF-"
+  );
+});
+
+test("the closing scene has contact links and a way back to the dock", () => {
+  const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
+  for (const target of [
+    "images/sunset.webp",
+    "mailto:rfischbackdev@gmail.com",
+    "github.com/ryanfischback",
+    "linkedin.com/in/ryanfischback",
+    "data-resume",
+    'href="#top"'
+  ])
+    assert(footer.includes(target), target);
 });
 
 test("project previews link to VGen challenges and Factly", () => {
