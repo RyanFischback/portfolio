@@ -322,3 +322,16 @@ $("#again").onclick = () => {
   cast.focus({preventScroll: true});
   if (state === "idle") fish();
 };
+
+// Let visitors pet Wiz. Respect the global sound and motion settings.
+const wiz = $("#wiz");
+let heartTimer;
+wiz.onclick = () => {
+  clearTimeout(heartTimer);
+  wiz.classList.add("happy");
+  const heart = $(".wiz-heart");
+  for (const animation of heart.getAnimations()) animation.currentTime = 0;
+  note(659, 0.14, "triangle");
+  note(988, 0.26, "triangle", 0.08);
+  heartTimer = setTimeout(() => wiz.classList.remove("happy"), 1250);
+};
