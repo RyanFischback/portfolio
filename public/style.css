@@ -1121,7 +1121,7 @@ header {
 .schools p {
   margin: 4px 0;
 }
-.schools .grades {
+.schools .honours {
   color: #ffcc67;
   font-size: clamp(15px, 1.2vw, 22px);
   margin-top: 12px;
