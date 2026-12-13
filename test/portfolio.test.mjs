@@ -7,7 +7,7 @@ const html = readFileSync("build/index.html", "utf8");
 test("published HTML has the portfolio and all its local assets", () => {
   assert.match(
     html,
-    /Senior Software Engineer at\s+<a href="#experience">Rover/
+    /Senior Software Engineer at\s+<a\s+href="https:\/\/rover\.io\/"[^>]*>Rover/
   );
   assert.match(html, /I built Fin solo for the web, iPhone and Android/);
   assert.match(
