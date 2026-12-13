@@ -52,7 +52,7 @@ test("LocalizeCare is published unchanged alongside the custom 404", () => {
   assert.match(readFileSync("build/404.html", "utf8"), /href="\/"/);
 });
 
-test("intro and expanded employment history appear before Fin", () => {
+test("intro and compact employment history appear before Fin", () => {
   const about = html.indexOf('id="about"'),
     start = html.indexOf('id="experience"'),
     fin = html.indexOf('id="fin"');
@@ -63,5 +63,7 @@ test("intro and expanded employment history appear before Fin", () => {
     /Rover[\s\S]*VGen[\s\S]*Modest Tree[\s\S]*Clearwater Seafoods/
   );
   assert.doesNotMatch(career, /<details/);
-  assert.match(career, /Résumé/);
+  assert.doesNotMatch(career, /class="impact"/);
+  assert.match(html.slice(about, start), /View résumé/);
+  assert.match(html, /<nav[\s\S]*drive.google.com[\s\S]*Résumé[\s\S]*<\/nav>/);
 });

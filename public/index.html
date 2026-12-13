@@ -136,7 +136,12 @@
           ><span>0 / 5</span>
         </button>
         <div class="actions">
-          <a href="#experience">Experience</a><a href="#about">About</a
+          <a href="#experience">Experience</a
+          ><a
+            href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
+            target="_blank"
+            rel="noopener"
+            >Résumé</a
           ><button data-contact="">Contact</button
           ><button class="sound" aria-label="Enable sound" aria-pressed="false">
             <svg
@@ -202,120 +207,51 @@
     </dialog>
     <main>
       <section class="about" id="about" aria-labelledby="intro-title">
-        <div><h2 id="intro-title">Hey, I’m Ryan.</h2></div>
         <div>
+          <h2 id="intro-title">Hey, I’m Ryan.</h2>
           <p>
-            I grew up sailing, fishing and playing video games in Mahone Bay,
-            Nova Scotia. That’s how you ended up on a dock on my website.
+            I grew up in Mahone Bay, Nova Scotia, sailing, fishing and playing a
+            lot of games. Now I’m a software engineer in Toronto. I still love
+            the bay. These days I’m also into Muay Thai.
           </p>
-          <p>
-            Now I’m in Toronto, building messaging systems at
-            <a href="#experience">Rover</a> and training Muay Thai. I also built
-            <a href="#fin">Fin</a> on my own, from the web, iPhone and Android
-            apps to the server they share.
-          </p>
-        </div>
-      </section>
-      <section id="experience" aria-labelledby="career-title">
-        <div class="career-heading">
-          <div>
-            <small>01 / Career</small>
-            <h2 id="career-title">Work experience</h2>
+          <div class="bio-links">
+            <a
+              class="pixel"
+              target="_blank"
+              rel="noopener"
+              href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
+              >View résumé ↗</a
+            >
+            <a href="#education" class="edu-link">Education ↓</a>
           </div>
-          <a
-            class="pixel"
-            target="_blank"
-            rel="noopener"
-            href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
-            >Résumé ↗</a
-          >
         </div>
-        <ol class="career">
-          <li>
-            <img
-              src="images/rover.webp"
-              width="64"
-              height="64"
-              alt=""
-              loading="lazy"
-            />
-            <div>
+        <section id="experience" aria-labelledby="career-title">
+          <h2 class="mono" id="career-title">Work experience</h2>
+          <ol class="career">
+            <li>
               <h3>Rover</h3>
-              <p class="position">Senior Software Engineer</p>
-              <small>Nov 2025 – Present</small>
-            </div>
-            <p class="impact">
-              I lead projects from the first product discussion through launch.
-              I build systems that move time-sensitive messages and data between
-              platforms, and I mentor engineers on the team.
-            </p>
-          </li>
-          <li>
-            <img
-              src="images/vglogo.webp"
-              width="64"
-              height="64"
-              alt=""
-              loading="lazy"
-            />
-            <div>
+              <div>Senior Software Engineer<span>2025 – Present</span></div>
+            </li>
+            <li>
               <h3>VGen</h3>
-              <p class="position">Software Engineer</p>
-              <small>Oct 2024 – Nov 2025</small>
-            </div>
-            <p class="impact">
-              I built #VGenChallenge so artists could submit their work and the
-              community could vote. I led development of moderation tools for
-              the operations team.
-            </p>
-          </li>
-          <li>
-            <img
-              src="images/modesttree.webp"
-              width="64"
-              height="64"
-              alt=""
-              loading="lazy"
-            />
-            <div>
+              <div>Software Engineer<span>2024 – 2025</span></div>
+            </li>
+            <li>
               <h3>Modest Tree</h3>
-              <p class="position">Software Engineer</p>
-              <small>May 2023 – Oct 2024</small>
-            </div>
-            <p class="impact">
-              I led a team that integrated an AI chatbot into clients’ data
-              workflows. I built analytics dashboards and used Docker to
-              simplify setup and deployment.
-            </p>
-          </li>
-          <li>
-            <img
-              src="images/clearwater.webp"
-              width="64"
-              height="64"
-              alt=""
-              loading="lazy"
-            />
-            <div>
+              <div>Software Engineer<span>2023 – 2024</span></div>
+            </li>
+            <li>
               <h3>Clearwater Seafoods</h3>
-              <p class="position">Software Developer &amp; Data Steward</p>
-              <small>2019 – 2022</small>
-            </div>
-            <p class="impact">
-              I saved ten hours a week by automating data entry with C# and SQL.
-              I built a computer vision system to track product waste aboard
-              fishing vessels.
-            </p>
-          </li>
-        </ol>
-        <div class="career-links links">
-          <a href="#education" class="edu-link">Education ↓</a
-          ><a href="#fin">See my solo work ↓</a>
-        </div>
+              <div>
+                Software Developer &amp; Data Steward<span>2019 – 2022</span>
+              </div>
+            </li>
+          </ol>
+        </section>
       </section>
       <section id="fin">
         <div>
-          <small>02 / Solo build</small>
+          <small>01 / Solo build</small>
           <h2><img src="images/icon.webp" alt="" loading="lazy" />Fin</h2>
           <h3>Two banks. One budget.</h3>
           <p>
@@ -429,7 +365,7 @@
             />
           </button>
         </div>
-        <small>03 / More projects</small>
+        <small>02 / More projects</small>
         <h3 id="projects">Other catches</h3>
         <a
           class="project"
