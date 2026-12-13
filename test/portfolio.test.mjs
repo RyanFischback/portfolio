@@ -65,5 +65,16 @@ test("intro and compact employment history appear before Fin", () => {
   assert.doesNotMatch(career, /<details/);
   assert.doesNotMatch(career, /class="impact"/);
   assert.match(html.slice(about, start), /View résumé/);
-  assert.match(html, /<nav[\s\S]*drive.google.com[\s\S]*Résumé[\s\S]*<\/nav>/);
+  assert.match(html, /<nav[\s\S]*Résumé[\s\S]*<\/nav>/);
+});
+
+test("all three résumé links export the same Google Doc as a PDF", () => {
+  const links = [
+    ...html.matchAll(
+      /href="(https:\/\/docs\.google\.com\/document\/d\/[^"]+)"/g
+    )
+  ].map(match => match[1]);
+  assert.equal(links.length, 3);
+  assert.equal(new Set(links).size, 1);
+  assert.match(links[0], /\/export\?format=pdf$/);
 });
