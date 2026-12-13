@@ -74,36 +74,6 @@ light.ontouchend = e => {
 };
 $(".android").onclick = () => $("#android").showModal();
 
-// Receipt demo. Keep the sample amounts in cents and recalculate from the inputs.
-const groups = ["Groceries", "Household", "Pets"];
-const items = all(".receipt select");
-const money = cents => "$" + (cents / 100).toFixed(2);
-function allocate() {
-  const totals = groups.map(() => 0);
-  for (const item of items)
-    totals[item.selectedIndex] += Number(item.dataset.cents);
-  $(".totals").innerHTML = groups
-    .map(
-      (name, i) =>
-        "<div><i></i>" + name + "<span>" + money(totals[i]) + "</span></div>"
-    )
-    .join("");
-  $("#reset").disabled = items.every(el => el.selectedIndex === 0);
-}
-for (const select of items) {
-  for (const group of groups) select.add(new Option(group));
-  select.onchange = () => {
-    allocate();
-    note(350 + select.selectedIndex * 145, 0.2, "triangle");
-  };
-}
-$("#reset").onclick = () => {
-  items.forEach(el => (el.selectedIndex = 0));
-  allocate();
-  items[0].focus({preventScroll: true});
-};
-allocate();
-
 // Catch weights live only on this device. The game also works without storage.
 const storageKey = "mahone-bay-v1";
 const species = [
