@@ -5,7 +5,10 @@ import {execFileSync} from "node:child_process";
 execFileSync(process.execPath, ["scripts/build.mjs"]);
 const html = readFileSync("build/index.html", "utf8");
 test("published HTML has the portfolio and all its local assets", () => {
-  assert.match(html, /Senior Software Engineer in Toronto/);
+  assert.match(
+    html,
+    /Senior Software Engineer at\s+<a href="#experience">Rover/
+  );
   assert.match(html, /I built Fin solo for the web, iPhone and Android/);
   assert.match(
     html,
@@ -47,4 +50,18 @@ test("LocalizeCare is published unchanged alongside the custom 404", () => {
   assert.deepEqual(page, readFileSync("public/localizecare.html"));
   assert.match(page.toString(), /LocalizeCare/);
   assert.match(readFileSync("build/404.html", "utf8"), /href="\/"/);
+});
+
+test("intro and expanded employment history appear before Fin", () => {
+  const about = html.indexOf('id="about"'),
+    start = html.indexOf('id="experience"'),
+    fin = html.indexOf('id="fin"');
+  assert(about > 0 && about < start && start < fin);
+  const career = html.slice(start, fin);
+  assert.match(
+    career,
+    /Rover[\s\S]*VGen[\s\S]*Modest Tree[\s\S]*Clearwater Seafoods/
+  );
+  assert.doesNotMatch(career, /<details/);
+  assert.match(career, /Résumé/);
 });

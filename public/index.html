@@ -65,7 +65,7 @@
     >
   </head>
   <body>
-    <a class="skip" href="#fin">Skip to Fin</a>
+    <a class="skip" href="#experience">Skip to work experience</a>
     <header id="top">
       <div class="scene">
         <img
@@ -136,7 +136,7 @@
           ><span>0 / 5</span>
         </button>
         <div class="actions">
-          <a href="#fin">Work</a><a href="#about">About</a
+          <a href="#experience">Experience</a><a href="#about">About</a
           ><button data-contact="">Contact</button
           ><button class="sound" aria-label="Enable sound" aria-pressed="false">
             <svg
@@ -157,7 +157,7 @@
       </nav>
       <div class="title">
         <h1>Ryan Fischback</h1>
-        <p>Senior Software Engineer in Toronto</p>
+        <p>Senior Software Engineer at <a href="#experience">Rover</a></p>
         <div class="actions">
           <a href="#fin" class="pixel">See Fin <span>→</span></a
           ><button aria-live="polite" id="cast" class="pixel">
@@ -182,7 +182,7 @@
           ></path></svg
         >Mahone Bay, NS
       </div>
-      <a href="#fin" class="down" aria-label="Scroll to work"
+      <a href="#about" class="down" aria-label="Meet Ryan"
         ><svg viewBox="0 0 24 15" width="28" height="18" aria-hidden="true">
           <path
             fill="currentColor"
@@ -201,9 +201,121 @@
       ><button class="pixel" id="night" hidden="">Night fishing</button>
     </dialog>
     <main>
+      <section class="about" id="about" aria-labelledby="intro-title">
+        <div><h2 id="intro-title">Hey, I’m Ryan.</h2></div>
+        <div>
+          <p>
+            I grew up sailing, fishing and playing video games in Mahone Bay,
+            Nova Scotia. That’s how you ended up on a dock on my website.
+          </p>
+          <p>
+            Now I’m in Toronto, building messaging systems at
+            <a href="#experience">Rover</a> and training Muay Thai. I also built
+            <a href="#fin">Fin</a> on my own, from the web, iPhone and Android
+            apps to the server they share.
+          </p>
+        </div>
+      </section>
+      <section id="experience" aria-labelledby="career-title">
+        <div class="career-heading">
+          <div>
+            <small>01 / Career</small>
+            <h2 id="career-title">Work experience</h2>
+          </div>
+          <a
+            class="pixel"
+            target="_blank"
+            rel="noopener"
+            href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
+            >Résumé ↗</a
+          >
+        </div>
+        <ol class="career">
+          <li>
+            <img
+              src="images/rover.webp"
+              width="64"
+              height="64"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <h3>Rover</h3>
+              <p class="position">Senior Software Engineer</p>
+              <small>Nov 2025 – Present</small>
+            </div>
+            <p class="impact">
+              I lead projects from the first product discussion through launch.
+              I build systems that move time-sensitive messages and data between
+              platforms, and I mentor engineers on the team.
+            </p>
+          </li>
+          <li>
+            <img
+              src="images/vglogo.webp"
+              width="64"
+              height="64"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <h3>VGen</h3>
+              <p class="position">Software Engineer</p>
+              <small>Oct 2024 – Nov 2025</small>
+            </div>
+            <p class="impact">
+              I built #VGenChallenge so artists could submit their work and the
+              community could vote. I led development of moderation tools for
+              the operations team.
+            </p>
+          </li>
+          <li>
+            <img
+              src="images/modesttree.webp"
+              width="64"
+              height="64"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <h3>Modest Tree</h3>
+              <p class="position">Software Engineer</p>
+              <small>May 2023 – Oct 2024</small>
+            </div>
+            <p class="impact">
+              I led a team that integrated an AI chatbot into clients’ data
+              workflows. I built analytics dashboards and used Docker to
+              simplify setup and deployment.
+            </p>
+          </li>
+          <li>
+            <img
+              src="images/clearwater.webp"
+              width="64"
+              height="64"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <h3>Clearwater Seafoods</h3>
+              <p class="position">Software Developer &amp; Data Steward</p>
+              <small>2019 – 2022</small>
+            </div>
+            <p class="impact">
+              I saved ten hours a week by automating data entry with C# and SQL.
+              I built a computer vision system to track product waste aboard
+              fishing vessels.
+            </p>
+          </li>
+        </ol>
+        <div class="career-links links">
+          <a href="#education" class="edu-link">Education ↓</a
+          ><a href="#fin">See my solo work ↓</a>
+        </div>
+      </section>
       <section id="fin">
         <div>
-          <small>01 / Solo build</small>
+          <small>02 / Solo build</small>
           <h2><img src="images/icon.webp" alt="" loading="lazy" />Fin</h2>
           <h3>Two banks. One budget.</h3>
           <p>
@@ -317,7 +429,7 @@
             />
           </button>
         </div>
-        <small>02 / More work</small>
+        <small>03 / More projects</small>
         <h3 id="projects">Other catches</h3>
         <a
           class="project"
@@ -366,69 +478,6 @@
             letter.</span
           ><i>↗</i></a
         >
-      </section>
-      <section class="about" id="about">
-        <div>
-          <h2>Hey, I’m Ryan.</h2>
-          <p>
-            I grew up in Mahone Bay, Nova Scotia. If I wasn’t sailing or
-            fishing, I was probably playing video games. That’s how you ended up
-            on a dock on my website.
-          </p>
-          <p>
-            I like taking an idea all the way from the first sketch to a running
-            server. After work, I train Muay Thai.
-          </p>
-          <a
-            target="_blank"
-            rel="noopener"
-            href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
-            >Résumé ↗</a
-          ><a class="edu-link" href="#education">Education ↓</a>
-        </div>
-        <div class="jobs" id="experience">
-          <small>Experience</small>
-          <details>
-            <summary>
-              <b>Rover</b
-              ><span>Senior Software Engineer<br />2025 – Present</span>
-            </summary>
-            <p>
-              I lead projects from the first product discussion through launch.
-              My work spans time-sensitive messaging, data pipelines and
-              integrations with third-party platforms.
-            </p>
-          </details>
-          <details>
-            <summary>
-              <b>VGen</b><span>Software Engineer<br />2024 – 2025</span>
-            </summary>
-            <p>
-              I shipped features for artists, built moderation tools for the
-              operations team and configured infrastructure on Google Cloud.
-            </p>
-          </details>
-          <details>
-            <summary>
-              <b>Modest Tree</b><span>Software Engineer<br />2023 – 2024</span>
-            </summary>
-            <p>
-              I led the integration of a chatbot for client data, built
-              analytics dashboards and packaged applications with Docker.
-            </p>
-          </details>
-          <details>
-            <summary>
-              <b>Clearwater Seafoods</b
-              ><span>Developer &amp; Data Steward<br />2019 – 2022</span>
-            </summary>
-            <p>
-              I automated manual data entry with C# and SQL, saving ten hours a
-              week. I also built an object detection system to track product
-              waste on fishing vessels.
-            </p>
-          </details>
-        </div>
       </section>
       <section id="education" aria-labelledby="edu-title">
         <h2 id="edu-title">Education</h2>
