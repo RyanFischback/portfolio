@@ -1,120 +1,587 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ryan Fischback | Software Engineer</title>
-    <meta name="title" content="Ryan Fischback | Software Engineer" />
-    <meta name="author" content="Ryan Fischback" />
+    <meta name="theme-color" content="#112942" />
     <meta
       name="description"
-      content="Ryan Fischback is a Toronto-based software engineer building scalable product systems across frontend, backend, data, integrations, and cloud infrastructure."
+      content="I’m Ryan, a software engineer from Mahone Bay. I built Fin solo for web, iPhone and Android, all running on one server. Explore my work or cast a line."
     />
-
-    <!-- Open Graph -->
+    <link rel="canonical" href="https://ryanfischback.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ryanfischback.com/" />
     <meta property="og:title" content="Ryan Fischback | Software Engineer" />
     <meta
       property="og:description"
-      content="Ryan Fischback is a Toronto-based software engineer building scalable product systems across frontend, backend, data, integrations, and cloud infrastructure."
+      content="I built Fin solo for web, iPhone and Android. Come see what I shipped, or cast a line in Mahone Bay."
     />
-
-    <!-- Twitter / social card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ryan Fischback | Software Engineer" />
     <meta
-      name="twitter:description"
-      content="Ryan Fischback is a Toronto-based software engineer building scalable product systems across frontend, backend, data, integrations, and cloud infrastructure."
+      property="og:image"
+      content="https://ryanfischback.com/images/share.jpg"
     />
-
-    <!-- Customize icons -->
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="%PUBLIC_URL%/favicon-32x32.png?v8=qAJ44G5Bm7"
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Ryan Fischback’s pixel art fishing dock in Mahone Bay, Nova Scotia"
     />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="%PUBLIC_URL%/favicon-16x16.png?v8=qAJ44G5Bm7"
-    />
-    <link
-      rel="mask-icon"
-      href="%PUBLIC_URL%/safari-pinned-tab.svg?v8=qAJ44G5Bm7"
-      color="#885bd5"
-    />
-    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico?v8=qAJ44G5Bm7" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="%PUBLIC_URL%/apple-touch-icon.png?v8=qAJ44G5Bm7"
-    />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
     <link
       rel="preload"
-      href="/static/media/Montserrat-Regular.ee653992.ttf"
+      href="fonts/jersey-10.woff2"
       as="font"
-      type="font/woff"
-      crossorigin
+      type="font/woff2"
+      crossorigin=""
     />
-    <link
-      rel="preload"
-      href="/static/media/Agustina.21f233e1.woff"
-      as="font"
-      type="font/woff"
-      crossorigin
-    />
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=UA-135618960-2"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "UA-135618960-2");
-    </script>
-
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/FortAwesome/Font-Awesome@5.15.4/css/all.min.css"
-    />
-
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
+    <link rel="preload" href="images/bay.webp" as="image" />
+    <link href="style.css" rel="stylesheet" />
+    <script src="site.js" defer=""></script>
+    <noscript
+      ><style>
+        button,
+        .water,
+        .log,
+        #cast,
+        .sound,
+        .try,
+        .down {
+          display: none !important;
+        }
+        .shot,
+        .static {
+          display: block !important;
+        }
+        .shot {
+          cursor: default;
+        }
+        .shot:hover {
+          transform: none;
+        }
+      </style></noscript
+    >
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <a class="skip" href="#fin">Skip to Fin</a>
+    <header id="top">
+      <div class="scene">
+        <img
+          class="bay"
+          src="images/bay.webp"
+          alt="Pixel art of a kid in a red cap sitting on a dock across from the three churches of Mahone Bay"
+          fetchpriority="high"
+        /><img class="bay moonlit" alt="" aria-hidden="true" /><svg
+          class="line"
+          viewBox="0 0 1672 941"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <g id="rod" stroke="#20233b" stroke-linecap="round">
+            <path
+              d="M1162 665Q1010 557 872 538"
+              stroke-width="6"
+              fill="none"
+            ></path>
+            <path d="M1162 665l-40-26" stroke-width="10"></path>
+            <path d="M1162 664l-40-26" stroke-width="5" stroke="#c88035"></path>
+            <circle
+              cx="1128"
+              cy="650"
+              r="8"
+              stroke-width="4"
+              fill="#e64b32"
+            ></circle>
+          </g>
+          <path
+            id="thread"
+            fill="none"
+            stroke="#fffce0"
+            stroke-width="1.9"
+            d="M872 538 Q840 670 678 765"
+          ></path>
+          <g id="float" transform="translate(678,765)">
+            <ellipse
+              rx="37"
+              ry="5"
+              fill="none"
+              stroke="#fff7c6"
+              stroke-width="2"
+            ></ellipse>
+            <path
+              d="M-9 0v-12h4v-6h3v-10h4v10h4v6h4V0"
+              stroke="#142d44"
+              stroke-width="3"
+              fill="#ff4431"
+            ></path>
+            <path fill="#fffbe3" d="M-9-8H10V0H-9z"></path>
+          </g>
+        </svg>
+      </div>
+      <nav aria-label="Main">
+        <button class="log" aria-label="Catch log" aria-haspopup="dialog">
+          <svg width="40" height="28" viewBox="0 0 20 14" aria-hidden="true">
+            <path
+              fill="#172945"
+              d="M0 2h2v2h2v1h1V3h2V2h3V0h4v2h3v2h2v2h1v4h-2v1h-4v2H9v-2H6v-1H4V9H3v2H0z"
+            ></path>
+            <path
+              fill="#ff6744"
+              d="M1 4h1v1h1v1h3V4h2V3h8v2h2v2h1v2h-3v1H7V9H5V8H3v1H1z"
+            ></path>
+            <path fill="#fff3b7" d="M8 8h11v1h-3v1H8z"></path>
+            <path fill="#172945" d="M14 5h2v2h-2z"></path></svg
+          ><span>0 / 5</span>
+        </button>
+        <div class="actions">
+          <a href="#fin">Work</a><a href="#about">About</a
+          ><button data-contact="">Contact</button
+          ><button class="sound" aria-label="Enable sound" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"></path>
+              <path class="muted" d="m16 9 6 6m0-6-6 6"></path>
+              <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"></path>
+            </svg></button
+          ><a class="static" href="#reach">Contact</a>
+        </div>
+      </nav>
+      <div class="title">
+        <h1>Ryan Fischback</h1>
+        <p>Senior Software Engineer in Toronto</p>
+        <div class="actions">
+          <a href="#fin" class="pixel">See Fin <span>→</span></a
+          ><button aria-live="polite" id="cast" class="pixel">
+            <svg width="20" height="24" viewBox="0 0 15 18" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M9 0h5v5h-1v9h-2v2H9v1H4v-1H2v-2H1V7h1v1h1v1h1v1h1v1H3v2h1v1h1v1h3v-1h2v-1h1V5H9zm2 2v1h1V2z"
+                fill-rule="evenodd"
+              ></path></svg
+            ><span>Cast line</span>
+          </button>
+        </div>
+      </div>
+      <div id="catch" hidden=""></div>
+      <button class="water" aria-label="Cast into the bay"></button>
+      <div class="location">
+        <svg viewBox="0 0 16 20" width="16" height="20" aria-hidden="true">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M4 0h8v2h2v2h2v7h-2v2h-2v3h-2v2H9v2H7v-2H6v-2H4v-3H2v-2H0V4h2V2h2zM6 5v5h4V5z"
+          ></path></svg
+        >Mahone Bay, NS
+      </div>
+      <a href="#fin" class="down" aria-label="Scroll to work"
+        ><svg viewBox="0 0 24 15" width="28" height="18" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 0h5v4h5v4h4V4h5V0h5v5h-5v5h-5v5h-4v-5H5V5H0z"
+          /></svg
+      ></a>
+    </header>
+    <dialog id="book" aria-labelledby="book-title" closedby="any">
+      <form method="dialog">
+        <button aria-label="Close catch log">×</button>
+      </form>
+      <h2 id="book-title">Catch log</h2>
+      <p aria-live="polite"></p>
+      <div id="entries"></div>
+      <button class="pixel" id="again">Cast again</button
+      ><button class="pixel" id="night" hidden="">Night fishing</button>
+    </dialog>
+    <main>
+      <section id="fin">
+        <div>
+          <small>01 / Solo build</small>
+          <h2><img src="images/icon.webp" alt="" loading="lazy" />Fin 2.0</h2>
+          <h3>Two banks. One budget.</h3>
+          <p>
+            I built Fin solo for the web, iPhone and Android, including the one
+            server that keeps them in sync.
+          </p>
+          <p>
+            If you bank at more than one place, import a PDF or CSV from each
+            bank to see what’s left to spend. Your login stays with you.
+          </p>
+          <p>
+            For version 2.0, I redesigned Fin from the ground up, right down to
+            the trout on the icon.
+          </p>
+          <div class="links">
+            <a target="_blank" rel="noopener" href="https://usefinapp.com/"
+              >Web ↗</a
+            ><a
+              target="_blank"
+              rel="noopener"
+              href="https://apps.apple.com/ca/app/id6824338041"
+              >iPhone ↗</a
+            ><button class="android">Android ↗</button
+            ><a
+              class="static"
+              href="https://play.google.com/store/apps/details?id=com.usefinapp.fin"
+              >Android ↗</a
+            >
+          </div>
+        </div>
+        <div class="phones">
+          <img
+            src="images/account19.webp"
+            alt="Fin activity on iPhone"
+            width="578"
+            height="1252"
+            decoding="async"
+            loading="lazy"
+          /><img
+            src="images/s3.webp"
+            alt="Fin’s monthly overview in dark mode"
+            width="578"
+            height="1252"
+            decoding="async"
+            loading="lazy"
+          />
+        </div>
+      </section>
+      <section class="details">
+        <div class="demo try">
+          <div>
+            <small>Fin / Interactive example</small>
+            <h3>One receipt.<br />Three budgets.</h3>
+            <p>
+              A grocery run can include more than groceries. Fin scans a receipt
+              so you can split the purchase by item.
+            </p>
+            <p>
+              Try it on this sample. Move the soap to Household and the dog
+              treats to Pets.
+            </p>
+            <div class="totals" aria-live="polite"></div>
+          </div>
+          <div class="receipt">
+            <small>Bay Market</small>
+            <div class="paper-row">
+              <span>Sample receipt</span><span>CAD</span>
+            </div>
+            <label
+              >Apples <span>$4.50</span
+              ><select data-cents="450" aria-label="Apples category"></select
+            ></label>
+            <label
+              >Soap <span>$6.25</span
+              ><select data-cents="625" aria-label="Soap category"></select
+            ></label>
+            <label
+              >Dog treats <span>$8.00</span
+              ><select
+                data-cents="800"
+                aria-label="Dog treats category"
+              ></select
+            ></label>
+            <div class="paper-row">
+              <strong>Total</strong><strong>$18.75</strong>
+            </div>
+            <button id="reset">Reset categories</button>
+          </div>
+        </div>
+        <h3>Inside Fin 2.0</h3>
+        <p>
+          Bring statements together, plan a shared budget and set reminders. A
+          home screen widget keeps the numbers a glance away.
+        </p>
+        <div class="gallery">
+          <button class="shot" aria-label="Enlarge Fin Home screenshot">
+            <img
+              src="images/fin0.webp"
+              width="500"
+              height="1085"
+              alt="Fin on iPhone — Home"
+              loading="lazy"
+              decoding="async"
+            /></button
+          ><button
+            class="shot"
+            aria-label="Enlarge Fin Statement import screenshot"
+          >
+            <img
+              src="images/fin1.webp"
+              width="500"
+              height="1085"
+              alt="Fin on iPhone — Statement import"
+              loading="lazy"
+              decoding="async"
+            /></button
+          ><button class="shot" aria-label="Enlarge Fin Inbox screenshot">
+            <img
+              src="images/fin2.webp"
+              width="500"
+              height="1085"
+              alt="Fin on iPhone — Inbox"
+              loading="lazy"
+              decoding="async"
+            /></button
+          ><button
+            class="shot"
+            aria-label="Enlarge Fin Monthly plan screenshot"
+          >
+            <img
+              src="images/fin3.webp"
+              width="500"
+              height="1085"
+              alt="Fin on iPhone — Monthly plan"
+              loading="lazy"
+              decoding="async"
+            /></button
+          ><button class="shot" aria-label="Enlarge Fin Activity screenshot">
+            <img
+              src="images/fin4.webp"
+              width="500"
+              height="1085"
+              alt="Fin on iPhone — Activity"
+              loading="lazy"
+              decoding="async"
+            /></button
+          ><button class="shot" aria-label="Enlarge Fin Sharing screenshot">
+            <img
+              src="images/fin5.webp"
+              width="500"
+              height="1085"
+              alt="Fin on iPhone — Sharing"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        </div>
+        <small>02 / More work</small>
+        <h3 id="projects">Other catches</h3>
+        <a
+          class="project"
+          href="https://vgen.co/challenge"
+          target="_blank"
+          rel="noopener"
+          ><img
+            width="58"
+            height="58"
+            alt=""
+            src="images/vglogo.webp"
+            loading="lazy"
+          /><b>#VGenChallenge</b
+          ><span
+            >A VGen project where artists submit work and the community picks
+            the winners.</span
+          ><i>↗</i></a
+        ><a
+          class="project"
+          href="https://apps.apple.com/us/app/factly/id6758357204"
+          target="_blank"
+          rel="noopener"
+          ><img
+            width="58"
+            height="58"
+            alt=""
+            src="images/factly.webp"
+            loading="lazy"
+          /><b>Factly</b
+          ><span>An iPhone app for learning one new fact at a time.</span
+          ><i>↗</i></a
+        ><a
+          class="project"
+          href="https://coverly.ca/"
+          target="_blank"
+          rel="noopener"
+          ><img
+            width="58"
+            height="58"
+            alt=""
+            src="images/coverly.webp"
+            loading="lazy"
+          /><b>Coverly</b
+          ><span
+            >A web app that turns a few prompts into a personal cover
+            letter.</span
+          ><i>↗</i></a
+        >
+      </section>
+      <section class="about" id="about">
+        <div>
+          <h2>Hey, I’m Ryan.</h2>
+          <p>
+            I grew up in Mahone Bay, Nova Scotia. If I wasn’t sailing or
+            fishing, I was probably playing video games. That’s how you ended up
+            on a dock on my website.
+          </p>
+          <p>
+            I like taking an idea all the way from the first sketch to a running
+            server. After work, I train Muay Thai.
+          </p>
+          <a
+            target="_blank"
+            rel="noopener"
+            href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
+            >Résumé ↗</a
+          ><a class="edu-link" href="#education">Education ↓</a>
+        </div>
+        <div class="jobs" id="experience">
+          <small>Experience</small>
+          <details>
+            <summary>
+              <b>Rover</b
+              ><span>Senior Software Engineer<br />2025 – Present</span>
+            </summary>
+            <p>
+              I lead projects from the first product discussion through launch.
+              My work spans time-sensitive messaging, data pipelines and
+              integrations with third-party platforms.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <b>VGen</b><span>Software Engineer<br />2024 – 2025</span>
+            </summary>
+            <p>
+              I shipped features for artists, built moderation tools for the
+              operations team and configured infrastructure on Google Cloud.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <b>Modest Tree</b><span>Software Engineer<br />2023 – 2024</span>
+            </summary>
+            <p>
+              I led the integration of a chatbot for client data, built
+              analytics dashboards and packaged applications with Docker.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <b>Clearwater Seafoods</b
+              ><span>Developer &amp; Data Steward<br />2019 – 2022</span>
+            </summary>
+            <p>
+              I automated manual data entry with C# and SQL, saving ten hours a
+              week. I also built an object detection system to track product
+              waste on fishing vessels.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="education" aria-labelledby="edu-title">
+        <h2 id="edu-title">Education</h2>
+        <div class="schools">
+          <article>
+            <img
+              loading="lazy"
+              src="images/dal.jpg"
+              width="72"
+              height="72"
+              alt=""
+            />
+            <div>
+              <small>Jan 2021 – Apr 2023</small>
+              <h3>Dalhousie University</h3>
+              <p>Bachelor of Applied Computer Science</p>
+              <p class="grades">3.91 GPA · Three-time Sexton Scholar</p>
+            </div>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="images/nscc.webp"
+              width="72"
+              height="72"
+              alt=""
+            />
+            <div>
+              <small>Sep 2018 – Apr 2020</small>
+              <h3>Nova Scotia Community College</h3>
+              <p>Diploma in IT Programming</p>
+              <p class="grades">88% overall</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer id="reach">
+      <a href="mailto:rfischbackdev@gmail.com">rfischbackdev@gmail.com ↗</a>
+      <div class="links">
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://github.com/ryanfischback"
+          >GitHub ↗</a
+        ><a
+          target="_blank"
+          rel="noopener"
+          href="https://www.linkedin.com/in/ryanfischback/"
+          >LinkedIn ↗</a
+        ><a href="#top">Back to the dock ↑</a>
+      </div>
+    </footer>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <dialog id="light" aria-label="Fin screenshots" closedby="any">
+      <form method="dialog">
+        <button aria-label="Close screenshot">×</button>
+      </form>
+      <img alt="" />
+      <div>
+        <button aria-label="Previous screenshot">←</button
+        ><span aria-live="polite"></span
+        ><button aria-label="Next screenshot">→</button>
+      </div>
+    </dialog>
+    <dialog id="android" aria-label="Fin on Android" closedby="any">
+      <form method="dialog">
+        <button aria-label="Close Android links">×</button>
+      </form>
+      <small>Fin on Android</small>
+      <p>
+        The Google Play listing may be unavailable. You can also use Fin in your
+        phone’s browser.
+      </p>
+      <div class="links">
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://play.google.com/store/apps/details?id=com.usefinapp.fin"
+          >Try Google Play ↗</a
+        ><a target="_blank" rel="noopener" href="https://usefinapp.com"
+          >Open Fin ↗</a
+        >
+      </div>
+    </dialog>
+    <dialog id="contact" aria-labelledby="contact-title" closedby="any">
+      <form method="dialog"><button aria-label="Close contact">×</button></form>
+      <small>TORONTO, CANADA</small>
+      <h2 id="contact-title">Let's talk.</h2>
+      <a href="mailto:rfischbackdev@gmail.com">rfischbackdev@gmail.com ↗</a>
+      <div class="links">
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://github.com/ryanfischback"
+          >GitHub ↗</a
+        ><a
+          target="_blank"
+          rel="noopener"
+          href="https://www.linkedin.com/in/ryanfischback/"
+          >LinkedIn ↗</a
+        ><a
+          target="_blank"
+          rel="noopener"
+          href="https://drive.google.com/file/d/1SWs9IWj8EqV0KhzAvFY94Zp7BSMPnL5j/view?usp=sharing"
+          >Résumé ↗</a
+        >
+      </div>
+    </dialog>
   </body>
 </html>

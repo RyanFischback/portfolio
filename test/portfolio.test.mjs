@@ -1,0 +1,50 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync, existsSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+execFileSync(process.execPath, ["scripts/build.mjs"]);
+const html = readFileSync("build/index.html", "utf8");
+test("published HTML has the portfolio and all its local assets", () => {
+  assert.match(html, /Senior Software Engineer in Toronto/);
+  assert.match(html, /I built Fin solo for the web, iPhone and Android/);
+  assert.match(
+    html,
+    /id="fin"[\s\S]*#VGenChallenge[\s\S]*Factly[\s\S]*Coverly/
+  );
+  assert.match(
+    html,
+    /id="education"[\s\S]*Dalhousie University[\s\S]*Nova Scotia Community College/
+  );
+  assert.match(html, /mailto:rfischbackdev@gmail.com/);
+  const ids = new Set(
+    [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
+  );
+  for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (url.startsWith("#")) assert(ids.has(url.slice(1)), url);
+    else if (!url.includes(":")) assert(existsSync("build/" + url), url);
+  }
+  for (const [, url] of readFileSync("build/style.css", "utf8").matchAll(
+    /url\(["']?([^"')]+)/g
+  ))
+    assert(existsSync("build/" + url), url);
+});
+test("share metadata points to a 1200 by 630 production JPEG", () => {
+  assert.match(html, /https:\/\/ryanfischback\.com\/images\/share.jpg/);
+  const jpeg = readFileSync("build/images/share.jpg");
+  let i = 2;
+  while (i < jpeg.length && jpeg[i] === 255) {
+    if ([192, 194].includes(jpeg[i + 1])) {
+      assert.equal(jpeg.readUInt16BE(i + 5), 630);
+      assert.equal(jpeg.readUInt16BE(i + 7), 1200);
+      return;
+    }
+    i += 2 + jpeg.readUInt16BE(i + 2);
+  }
+  assert.fail("No JPEG frame");
+});
+test("LocalizeCare is published unchanged alongside the custom 404", () => {
+  const page = readFileSync("build/localizecare.html");
+  assert.deepEqual(page, readFileSync("public/localizecare.html"));
+  assert.match(page.toString(), /LocalizeCare/);
+  assert.match(readFileSync("build/404.html", "utf8"), /href="\/"/);
+});
